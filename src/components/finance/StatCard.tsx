@@ -7,9 +7,9 @@ interface StatCardProps {
   label: string;
   value: number;
   icon: LucideIcon;
-  currency?: string;
+  currency?: string | undefined;
   tone?: "brand" | "emerald" | "rose" | "neutral";
-  hint?: string;
+  hint?: string | undefined;
   delay?: number;
   featured?: boolean;
 }
