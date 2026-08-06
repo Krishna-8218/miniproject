@@ -25,8 +25,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useFinance } from "@/lib/finance/store";
 import { cn } from "@/lib/utils";
-import { TransactionDialog, type TxDialogState } from "./TransactionDialog";
-import { GlobalSearch } from "./GlobalSearch";
+import { TransactionDialog, type TxDialogState } from "@/components/finance/TransactionDialog";
+import { GlobalSearch } from "@/components/finance/GlobalSearch";
 import type { Transaction, TxType } from "@/lib/finance/types";
 import { useEffect } from "react";
 
