@@ -63,9 +63,6 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 
-export function ChartTooltip({ currency }: { currency: string }) {
-  return null as never;
-}
 
 function Dashboard() {
   const { transactions, budgets, goals, settings } = useFinance();
