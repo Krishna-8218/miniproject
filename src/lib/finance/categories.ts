@@ -69,7 +69,7 @@ export function getCategory(key: string, type: "income" | "expense" = "expense")
   return (
     found ?? {
       key,
-      label: key ? key[0].toUpperCase() + key.slice(1) : "Other",
+      label: key ? key.charAt(0).toUpperCase() + key.slice(1) : "Other",
       icon: Boxes,
       color: "oklch(0.62 0.03 258)",
     }
