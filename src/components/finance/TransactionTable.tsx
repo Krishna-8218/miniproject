@@ -382,8 +382,7 @@ export function TransactionTable({ only, pageSize = 8, title }: Props) {
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogFooter>
-      </AlertDialogContent>
+        </AlertDialogContent>
       </AlertDialog>
     </section>
   );
