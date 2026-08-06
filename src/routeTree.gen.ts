@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as IncomeRouteImport } from './routes/income'
 import { Route as TransactionsRouteImport } from './routes/transactions'
@@ -17,6 +18,11 @@ import { Route as TransactionsRouteImport } from './routes/transactions'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpensesRoute = ExpensesRouteImport.update({
@@ -37,12 +43,14 @@ const TransactionsRoute = TransactionsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/expenses': typeof ExpensesRoute
   '/income': typeof IncomeRoute
   '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/expenses': typeof ExpensesRoute
   '/income': typeof IncomeRoute
   '/transactions': typeof TransactionsRoute
@@ -50,20 +58,23 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/expenses': typeof ExpensesRoute
   '/income': typeof IncomeRoute
   '/transactions': typeof TransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/expenses' | '/income' | '/transactions'
+  fullPaths: '/' | '/analytics' | '/expenses' | '/income' | '/transactions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/expenses' | '/income' | '/transactions'
-  id: '__root__' | '/' | '/expenses' | '/income' | '/transactions'
+  to: '/' | '/analytics' | '/expenses' | '/income' | '/transactions'
+  id:
+    '__root__' | '/' | '/analytics' | '/expenses' | '/income' | '/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
   ExpensesRoute: typeof ExpensesRoute
   IncomeRoute: typeof IncomeRoute
   TransactionsRoute: typeof TransactionsRoute
@@ -76,6 +87,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expenses': {
@@ -104,6 +122,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
   ExpensesRoute: ExpensesRoute,
   IncomeRoute: IncomeRoute,
   TransactionsRoute: TransactionsRoute,
