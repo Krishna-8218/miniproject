@@ -62,11 +62,12 @@ function IncomePage() {
           delay={0.05}
         />
         <StatCard
-          label="Entries"
-          value={incomeCount}
+          label="Average per entry"
+          value={incomeCount ? all.income / incomeCount : 0}
           icon={Wallet}
           tone="brand"
           currency={settings.currency}
+          hint={`${incomeCount} entries`}
           delay={0.1}
         />
       </div>
