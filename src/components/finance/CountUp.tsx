@@ -4,12 +4,12 @@ import { formatMoney } from "@/lib/finance/format";
 
 interface Props {
   value: number;
-  currency?: string;
-  compact?: boolean;
-  plain?: boolean;
-  duration?: number;
-  className?: string;
-  suffix?: string;
+  currency?: string | undefined;
+  compact?: boolean | undefined;
+  plain?: boolean | undefined;
+  duration?: number | undefined;
+  className?: string | undefined;
+  suffix?: string | undefined;
 }
 
 /** Animated number that counts from 0 to the target value. */
