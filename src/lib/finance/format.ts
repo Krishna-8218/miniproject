@@ -8,7 +8,7 @@ export const CURRENCIES: Record<string, { symbol: string; locale: string; label:
 };
 
 export function formatMoney(value: number, currency = "INR", compact = false) {
-  const meta = CURRENCIES[currency] ?? CURRENCIES.USD!;
+  const meta = CURRENCIES[currency] ?? CURRENCIES['USD']!;
   try {
     return new Intl.NumberFormat(meta.locale, {
       style: "currency",
@@ -23,7 +23,7 @@ export function formatMoney(value: number, currency = "INR", compact = false) {
 }
 
 export function currencySymbol(currency = "INR") {
-  return (CURRENCIES[currency] ?? CURRENCIES.USD!).symbol;
+  return (CURRENCIES[currency] ?? CURRENCIES['USD']!).symbol;
 }
 
 export function formatDate(iso: string) {
